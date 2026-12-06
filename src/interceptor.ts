@@ -14,6 +14,7 @@ export function registerInterceptor(plugin: Plugin, settings: PluginSettings) {
 	plugin.registerEvent(
 		(plugin.app.workspace as EditorEventWorkspace).on("editor-paste", (evt: ClipboardEvent, editor: Editor, view: MarkdownView) => {
 			if (evt.defaultPrevented) return;
+			if (!settings.enableAutoConversion) return;
 
 			const items = evt.clipboardData?.items;
 			if (!items) return;
@@ -37,6 +38,7 @@ export function registerInterceptor(plugin: Plugin, settings: PluginSettings) {
 	plugin.registerEvent(
 		(plugin.app.workspace as EditorEventWorkspace).on("editor-drop", (evt: DragEvent, editor: Editor, view: MarkdownView) => {
 			if (evt.defaultPrevented) return;
+			if (!settings.enableAutoConversion) return;
 
 			const filesList = evt.dataTransfer?.files;
 			if (!filesList) return;
@@ -58,6 +60,7 @@ export function registerInterceptor(plugin: Plugin, settings: PluginSettings) {
 
 	// Global drop handler using capture phase for File Explorer
 	plugin.registerDomEvent(activeDocument, "drop", (evt: DragEvent) => {
+		if (!settings.enableAutoConversion) return;
 		const target = evt.target as HTMLElement;
 		const isFileExplorer = target.closest(".nav-files-container") || target.closest(".nav-folder") || target.closest(".nav-file");
 

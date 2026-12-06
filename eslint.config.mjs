@@ -2,7 +2,7 @@ import obsidianmd from "eslint-plugin-obsidianmd";
 
 export default [
     {
-        ignores: ["node_modules/**", "main.js", "esbuild.config.mjs"],
+        ignores: ["node_modules/**", "main.js", "esbuild.config.mjs", "scripts/**", ".githooks/**"],
     },
     ...obsidianmd.configs.recommended,
     {

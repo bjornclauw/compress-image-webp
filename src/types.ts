@@ -1,6 +1,7 @@
 import { Plugin, TFile, TFolder } from "obsidian";
 
 export interface PluginSettings {
+    enableAutoConversion: boolean; // Master switch for paste/drop/Share auto-conversion
     maxDimension: number;
     quality: number;
     skipSmallFiles: boolean;
@@ -13,6 +14,7 @@ export interface PluginSettings {
 }
 
 export const DEFAULT_SETTINGS: PluginSettings = {
+    enableAutoConversion: true,
     maxDimension: 2000,
     quality: 0.9,
     skipSmallFiles: true,

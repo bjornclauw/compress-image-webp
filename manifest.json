@@ -1,9 +1,9 @@
 {
   "id": "compress-image-webp",
   "name": "Compress Image (WebP)",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "minAppVersion": "1.5.7",
-  "description": "Automatically compresses and converts images to WebP on paste, drop, and upload.",
+  "description": "Automatically compresses and converts images to WebP on paste, drop, upload, and Share import.",
   "author": "Bjorn Clauw",
   "authorUrl": "https://github.com/bjornclauw",
   "isDesktopOnly": false

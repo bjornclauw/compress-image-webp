@@ -8,6 +8,7 @@ import {
     COMPRESS_IMAGE_API_VERSION,
 } from "./types";
 import { registerInterceptor } from "./interceptor";
+import { registerVaultWatcher } from "./watcher";
 import { getBatchCandidates, processBatch } from "./batch";
 import { ConfirmModal, ProgressModal, BatchResultModal } from "./modals";
 import { processAndInsertImages, isImageFile, saveImageFile } from "./utils";
@@ -41,6 +42,10 @@ export default class CompressImagePlugin extends Plugin implements ICompressImag
 
         // Register live interception (paste/drop)
         registerInterceptor(this, this.settings);
+
+        // Safety net for images that bypass the editor (Android/iOS Share,
+        // Sync, other plugins): auto-convert them after creation.
+        registerVaultWatcher(this, this.settings);
 
         // Add ribbon icon for multiple uploads
         if (this.settings.enableMultipleUploads) {

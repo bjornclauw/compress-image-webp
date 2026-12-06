@@ -111,7 +111,7 @@ export class BatchResultModal extends Modal {
             addRow("Skipped (small files)", `${r.skippedSmall}`);
         }
         if (r.skippedAnimated > 0) {
-            addRow("Skipped (animated gif)", `${r.skippedAnimated}`);
+            addRow("Skipped (animated GIF)", `${r.skippedAnimated}`);
         }
         if (r.converted > 0) {
             const saved = r.bytesBefore - r.bytesAfter;

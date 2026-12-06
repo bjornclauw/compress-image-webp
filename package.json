@@ -1,12 +1,14 @@
 {
   "name": "compress-image-webp",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Compress images and convert to WebP automatically in Obsidian.",
   "main": "main.js",
   "scripts": {
     "dev": "node esbuild.config.mjs",
     "build": "tsc -noEmit && node esbuild.config.mjs production",
-    "lint": "eslint . --max-warnings 0"
+    "lint": "eslint . --max-warnings 0",
+    "check-versions": "node scripts/check-versions.js",
+    "setup-hooks": "git config core.hooksPath .githooks"
   },
   "keywords": [
     "obsidian",

@@ -35,8 +35,13 @@ export class CompressImageSettingTab extends PluginSettingTab {
                 heading: "Image compression",
                 items: [
                     {
+                        name: "Auto conversion",
+                        desc: "Automatically compress pasted, dropped, and shared images. When off, images are saved as-is; manual commands still work.",
+                        control: { type: "toggle", key: "enableAutoConversion" },
+                    },
+                    {
                         name: "Max dimension",
-                        desc: "The maximum width or height of the compressed image (px). Default is 2000.",
+                        desc: "The longest edge of the compressed image in pixels. Larger images are downscaled. Default is 2000.",
                         control: { type: "number", key: "maxDimension", min: 1, max: 20000, step: 1 },
                     },
                     {
@@ -51,7 +56,7 @@ export class CompressImageSettingTab extends PluginSettingTab {
                     },
                     {
                         name: "Skip threshold (kb)",
-                        desc: "Files smaller than this will be ignored by batch conversion.",
+                        desc: "Files smaller than this are left alone (paste, drop, upload, and batch conversion).",
                         control: { type: "number", key: "skipThresholdKB", min: 0, step: 1 },
                         visible: () => this.plugin.settings.skipSmallFiles,
                     },
@@ -86,7 +91,7 @@ export class CompressImageSettingTab extends PluginSettingTab {
                     },
                     {
                         name: "Enable multiple uploads command",
-                        desc: "Adds a command 'compress and add image(s)' that allows selecting multiple files via system picker.",
+                        desc: "Adds a multi-upload command for selecting multiple files with the system file picker.",
                         control: { type: "toggle", key: "enableMultipleUploads" },
                     },
                     {
@@ -203,6 +208,7 @@ export class CompressImageSettingTab extends PluginSettingTab {
                 break;
             case "skipSmallFiles":
             case "addTimestamp":
+            case "enableAutoConversion":
             case "enableMultipleUploads":
             case "skipWebpCompression":
                 if (typeof value === "boolean") s[key] = value;
@@ -238,8 +244,20 @@ export class CompressImageSettingTab extends PluginSettingTab {
         new Setting(containerEl).setName("Image compression").setHeading();
 
         new Setting(containerEl)
+            .setName("Auto conversion")
+            .setDesc("Automatically compress pasted, dropped, and shared images. When off, images are saved as-is; manual commands still work.")
+            .addToggle((toggle) =>
+                toggle
+                    .setValue(this.plugin.settings.enableAutoConversion)
+                    .onChange(async (value) => {
+                        this.plugin.settings.enableAutoConversion = value;
+                        await this.plugin.saveSettings();
+                    })
+            );
+
+        new Setting(containerEl)
             .setName("Max dimension")
-            .setDesc("The maximum width or height of the compressed image (px). Default is 2000.")
+            .setDesc("The longest edge of the compressed image in pixels. Larger images are downscaled. Default is 2000.")
             .addText((text) =>
                 text
                     .setPlaceholder("2000")
@@ -282,7 +300,7 @@ export class CompressImageSettingTab extends PluginSettingTab {
         if (this.plugin.settings.skipSmallFiles) {
             new Setting(containerEl)
                 .setName("Skip threshold (kb)")
-                .setDesc("Files smaller than this will be ignored by batch conversion.")
+                .setDesc("Files smaller than this are left alone (paste, drop, upload, and batch conversion).")
                 .addText((text) =>
                     text
                         .setPlaceholder("200")
@@ -354,7 +372,7 @@ export class CompressImageSettingTab extends PluginSettingTab {
 
         new Setting(containerEl)
             .setName("Enable multiple uploads command")
-            .setDesc("Adds a command 'compress and add image(s)' that allows selecting multiple files via system picker.")
+            .setDesc("Adds a multi-upload command for selecting multiple files with the system file picker.")
             .addToggle((toggle) =>
                 toggle
                     .setValue(this.plugin.settings.enableMultipleUploads)

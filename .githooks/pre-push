@@ -1,0 +1,4 @@
+#!/bin/sh
+# Pre-push guard: block the push when the version files disagree.
+# Runs from the repo root. Bypass with `git push --no-verify` (not recommended).
+node scripts/check-versions.js
